@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propuesta Estratégica | bi.lab & Jerárquicos</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --bg-card: #161517;
+            --gold: #DFD6B5;
+            --gold-bright: #F7EFD4;
+            --violet: #5241B0;
+            --magenta: #BC65DE;
+            --cream: #FDFAF0;
+            --text-dim: #a0a0a0;
+            --font-main: 'Quicksand', sans-serif;
+            --font-body: 'Archivo', sans-serif;
+            --transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-deep);
+            color: var(--cream);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- FONDO DINÁMICO --- */
+        #bg-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1033 0%, #050505 100%);
+        }
+
+        /* --- LAYOUT GENERAL --- */
+        .section-wrapper {
+            width: 100%;
+            padding: 100px 8%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+
+        .full-width { width: 100%; }
+        .half-width { width: 50%; padding: 20px; }
+
+        /* --- BURBUJA ANIMADA (PRETÍTULO) --- */
+        .bubble-container {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .status-bubble {
+            display: inline-block;
+            padding: 10px 25px;
+            border: 2px solid var(--magenta);
+            border-radius: 50px;
+            background: rgba(188, 101, 222, 0.1);
+            box-shadow: 0 0 15px rgba(188, 101, 222, 0.3);
+            animation: floatBubble 3s ease-in-out infinite, glowPulse 2s infinite alternate;
+        }
+
+        .status-bubble span {
+            font-family: var(--font-main);
+            color: var(--cream);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        @keyframes floatBubble {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes glowPulse {
+            from { box-shadow: 0 0 10px rgba(188, 101, 222, 0.2); border-color: var(--magenta); }
+            to { box-shadow: 0 0 25px rgba(188, 101, 222, 0.6); border-color: #e099ff; }
+        }
+
+        /* --- TIPOGRAFÍA --- */
+        h1, h2, h3 { font-family: var(--font-main); }
+        .display-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, var(--gold), var(--magenta));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- PORTADA --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 8%;
+            position: relative;
+        }
+        .hero-logos {
+            display: flex;
+            align-items: center; gap: 30px; margin-bottom: 50px;
+        }
+        .hero-logos img { height: 50px; opacity: 0.9; }
+        .hero-logos .separator { width: 2px; height: 40px; background: var(--violet); }
+        
+        .hero p { 
+            max-width: 900px; font-size: 1.9rem; color: var(--cream); 
+            line-height: 1.3; font-weight: 500; margin-top: 25px;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.8);
+        }
+
+        /* --- BOTONES DE CONTACTO (NUEVO) --- */
+        .hero-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-link-btn {
+            text-decoration: none;
+            color: var(--cream);
+            font-family: var(--font-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+        .hero-link-btn:hover {
+            transform: scale(1.1);
+            border-color: var(--magenta);
+            background: rgba(188, 101, 222, 0.1);
+            color: var(--magenta);
+            box-shadow: 0 10px 25px rgba(188, 101, 222, 0.2);
+        }
+        .hero-link-btn i {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        /* --- TARJETAS CINÉTICAS --- */
+        .kinetic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px; width: 100%; margin-top: 50px;
+        }
+
+        .kinetic-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px; overflow: hidden;
+            transition: var(--transition); cursor: pointer;
+            position: relative; z-index: 1;
+        }
+
+        .kinetic-card:hover {
+            transform: scale(1.15); z-index: 10;
+            border-color: var(--gold); box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9);
+        }
+
+        .team-img-box { height: 320px; overflow: hidden; background: #111; }
+        .team-img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: 0.5s; }
+        .kinetic-card:hover .team-img { filter: grayscale(0%); transform: scale(1.05); }
+        .team-info { padding: 20px; text-align: center; }
+
+        .obj-card { padding: 50px 30px; text-align: center; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+        .obj-icon { font-size: 3rem; color: var(--gold); margin-bottom: 25px; transition: 0.3s; }
+        .kinetic-card:hover .obj-icon { color: var(--magenta); transform: translateY(-10px); }
+
+        /* --- MARQUEE DE LOGOS --- */
+        .marquee { overflow: hidden; padding: 80px 0; background: rgba(255,255,255,0.02); white-space: nowrap; position: relative; }
+        .marquee-content { display: inline-flex; animation: scroll 60s linear infinite; gap: 40px; align-items: center; }
+        .logo-box { background: #FFFFFF; padding: 15px 30px; border-radius: 12px; display: flex; align-items: center; justify-content: center; height: 90px; min-width: 200px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .marquee-content img { max-height: 55px; max-width: 160px; object-fit: contain; filter: none; }
+        .fix-white { filter: brightness(0) !important; opacity: 0.9; }
+        @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        /* --- EMBUDO VISUAL --- */
+        .funnel-isometric-container { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 20px 0; }
+        .funnel-step-wrap { width: 100%; display: flex; align-items: center; margin-bottom: 10px; position: relative; }
+        .step-info { flex: 1; text-align: right; padding-right: 30px; font-family: var(--font-main); color: var(--text-dim); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .step-shape { height: 65px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #000; transition: var(--transition); position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .step-shape.s1 { background: var(--violet); width: 100%; clip-path: polygon(0 0, 100% 0, 93% 100%, 7% 100%); color: #fff; }
+        .step-shape.s2 { background: var(--magenta); width: 85%; clip-path: polygon(0 0, 100% 0, 91% 100%, 9% 100%); color: #fff; }
+        .step-shape.s3 { background: var(--gold); width: 70%; clip-path: polygon(0 0, 100% 0, 88% 100%, 12% 100%); }
+        .step-shape.s4 { background: var(--cream); width: 55%; clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%); }
+        .step-shape:hover { transform: scaleX(1.03); filter: brightness(1.2); }
+        .step-value { flex: 1; padding-left: 30px; display: flex; align-items: center; gap: 15px; }
+        .val-num { font-family: var(--font-main); font-weight: 700; font-size: 1.1rem; color: var(--cream); }
+        .val-pct { background: rgba(188, 101, 222, 0.2); color: var(--magenta); padding: 4px 10px; border-radius: 4px; font-weight: 700; font-size: 0.85rem; border: 1px solid rgba(188, 101, 222, 0.3); }
+
+        /* --- MOCKUPS SECCION 11 --- */
+        .mockup-visual {
+            background: #0d0d0f;
+            border: 1px solid #333;
+            border-radius: 15px;
+            padding: 20px;
+            transition: var(--transition);
+            cursor: pointer;
+            width: 100%;
+        }
+        .mockup-visual:hover {
+            transform: scale(1.1);
+            border-color: var(--magenta);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.7);
+            z-index: 5;
+        }
+        .pipeline-demo { display: flex; gap: 10px; overflow-x: auto; }
+        .pipe-col { flex: 1; min-width: 140px; background: rgba(255,255,255,0.02); padding: 10px; border-radius: 8px; }
+        .pipe-card { background: #222; padding: 8px; margin-bottom: 8px; border-radius: 4px; font-size: 0.75rem; border-left: 3px solid var(--violet); }
+        .chat-mockup { background: #111; padding: 15px; border-radius: 10px; }
+        .msg { padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 10px; max-width: 80%; }
+        .msg.user { background: #333; margin-right: auto; }
+        .msg.ia { background: rgba(188, 101, 222, 0.1); border-left: 3px solid var(--magenta); margin-left: auto; color: var(--gold); }
+
+        /* --- PRECIO --- */
+        .price-section { background: linear-gradient(90deg, #1a1033 0%, #050505 100%); padding: 100px 8%; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
+        
+        @keyframes loadingBar { 0% { width: 10%; } 50% { width: 90%; } 100% { width: 10%; } }
+
+        @media (max-width: 1024px) {
+            .half-width { width: 100%; }
+            .kinetic-grid { grid-template-columns: repeat(2, 1fr); }
+            .step-info { display: none; }
+            .hero-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <header class="hero">
+        <div class="hero-logos">
+            <img src="https://wearebilab.com/img/logo.svg" alt="bi.lab">
+            <div class="separator"></div>
+            <img src="https://jerarquicos.com/wp-content/uploads/2024/01/jerarquicos-logo.svg" alt="Jerárquicos">
+        </div>
+        <div class="bubble-container" style="justify-content: flex-start;">
+            <div class="status-bubble"><span>Propuesta de Crecimiento Estratégico 2026</span></div>
+        </div>
+        <h1 class="display-title">Generación de <span class="gradient-text">Leads Calificados</span><br>para Planes de Salud.</h1>
+        <p>Unimos Inteligencia Artificial y procesos comerciales de alto rendimiento para escalar la captación de socios en Jerárquicos.</p>
+        
+        <div class="hero-links">
+            <a href="https://bilabagency.com" target="_blank" class="hero-link-btn">
+                <i class="fa-solid fa-globe"></i> bilabagency.com
+            </a>
+            <a href="https://www.instagram.com/we.are.bilab/" target="_blank" class="hero-link-btn">
+                <i class="fa-brands fa-instagram"></i> @we.are.bilab
+            </a>
+            <a href="https://wa.me/5493424485582" target="_blank" class="hero-link-btn">
+                <i class="fa-brands fa-whatsapp"></i> Bautista Veaute (Director)
+            </a>
+        </div>
+    </header>
+
+    <section class="section-wrapper">
+        <div class="full-width">
+            <div class="bubble-container" style="justify-content: flex-start;">
+                <div class="status-bubble" style="border-color: var(--gold); background: rgba(223, 214, 181, 0.1);">
+                    <span style="color: var(--gold);">El Squad</span>
+                </div>
+            </div>
+            <h2 class="display-title" style="font-size: 3rem;">Expertos en IA y Procesos Comerciales.</h2>
+            <p style="font-size: 1.2rem; max-width: 800px; margin-bottom: 40px;">Somos una empresa dedicada únicamente a la generación de leads. Somos expertos en IA y procesos comerciales. Actualmente prestamos servicio a empresas de Argentina, Uruguay y México.</p>
+        </div>
+
+        <div class="kinetic-grid">
+            <div class="kinetic-card">
+                <div class="team-img-box"><img src="https://i.ibb.co/PLT5Zt9/10042025-DSC-9515.jpg" class="team-img"></div>
+                <div class="team-info"><strong>Bautista Veaute</strong><br><small>Director de Datos e IA</small></div>
+            </div>
+            <div class="kinetic-card">
+                <div class="team-img-box"><img src="https://i.ibb.co/0pCPs90v/DSC-1606-1.jpg" class="team-img"></div>
+                <div class="team-info"><strong>Manuel Álvarez</strong><br><small>Director de Anuncios</small></div>
+            </div>
+            <div class="kinetic-card">
+                <div class="team-img-box"><img src="https://i.ibb.co/jk4JcKzM/IMG-6107.jpg" class="team-img"></div>
+                <div class="team-info"><strong>Tomás Rinaudo</strong><br><small>Coordinador de Equipos</small></div>
+            </div>
+            <div class="kinetic-card">
+                <div class="team-img-box"><img src="https://media.licdn.com/dms/image/v2/D4E03AQGcf02bA0iWeg/profile-displayphoto-crop_800_800/B4EZoHPpChGUAI-/0/1761058132852?e=1769644800&v=beta&t=RrIlHLog82hN9F_Kw5ZQ2zWuJ6A3s3KQ5V0UDG_cc54" class="team-img"></div>
+                <div class="team-info"><strong>Victoria Sosa</strong><br><small>Especialista en CRM</small></div>
+            </div>
+            <div class="kinetic-card">
+                <div class="team-img-box"><img src="https://i.ibb.co/11JKWjX/maxi-mazzei.jpg" class="team-img"></div>
+                <div class="team-info"><strong>Maximiliano Mazzei</strong><br><small>IA Generativa</small></div>
+            </div>
+            <div class="kinetic-card">
+                <div class="team-img-box"><img src="https://i.ibb.co/20jzGGjL/mingo.jpg" class="team-img"></div>
+                <div class="team-info"><strong>Maximiliano Mingo</strong><br><small>Director Creativo</small></div>
+            </div>
+            <div class="kinetic-card">
+                <div class="team-img-box"><img src="https://i.ibb.co/fzcSpYnM/IMG-6115.jpg" class="team-img"></div>
+                <div class="team-info"><strong>Carlos Gómez</strong><br><small>Realizador Audiovisual</small></div>
+            </div>
+            <div class="kinetic-card">
+                <div class="team-img-box"><img src="https://media.licdn.com/dms/image/v2/D4D03AQFA_JIyBUZvWg/profile-displayphoto-shrink_800_800/B4DZdAa3LsGYAs-/0/1749132474466?e=1769644800&v=beta&t=_9LQ958Jxa-HbA_exWGikt3xD6SBzwMDTh6b9bFP-nY" class="team-img"></div>
+                <div class="team-info"><strong>Guillermina Altamirano</strong><br><small>Gestora de Cuentas</small></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee">
+        <div class="marquee-content">
+            <div class="logo-box"><img src="https://www.somosfuturo.com.ar/images/logo-header.png" alt="Futuro"></div>
+            <div class="logo-box"><img src="https://remaxcordial.com.ar/img/remax%20logo.png" alt="Cordial"></div>
+            <div class="logo-box"><img src="https://sp-ao.shortpixel.ai/client/to_webp,q_glossy,ret_img,h_54/https://remax-diagonal2.com.ar/wp-content/uploads/2021/02/logo-remax-diag2-menu.png" alt="Diagonal"></div>
+            <div class="logo-box"><img src="https://static.tokkobroker.com/tfw_images/8635_Parodi%20Giaquinta%20Propiedades/PG_logo_BW.png" alt="Parodi" class="fix-white"></div>
+            <div class="logo-box"><img src="https://century21.com.ar/img/c21arg/c21ArgWebRGold.svg" alt="C21"></div>
+            <div class="logo-box" style="padding: 10px 15px;"><img src="https://www.zipcode.com.ar/assets/images/zipcode-logo-dark.svg" class="fix-white" style="max-height: 85px;"></div>
+            <div class="logo-box"><img src="https://urbano-inmobiliaria.com/web/assets/images/logo-308x73.png" alt="Urbano"></div>
+            <div class="logo-box"><img src="https://i.ibb.co/5hBYRB6q/Recurso-1-1.png" alt="Mauro Croce" class="fix-white"></div>
+            <div class="logo-box"><img src="https://i.ibb.co/SXy6B28B/Logo-principal-variable01-Mesa-de-trabajo-1-1.png" alt="CODE" class="fix-white"></div>
+            <div class="logo-box"><img src="https://i.ibb.co/wFPpGKCH/LOGO-RMX-DELUXE.png" alt="Remax Deluxe"></div>
+            <div class="logo-box"><img src="https://i.ibb.co/zWTj2YzS/LOGO-REMAX-INVICTUS.png" alt="Remax Invictus"></div>
+            <div class="logo-box"><img src="https://www.somosfuturo.com.ar/images/logo-header.png" alt="Futuro"></div>
+            <div class="logo-box"><img src="https://remaxcordial.com.ar/img/remax%20logo.png" alt="Cordial"></div>
+        </div>
+    </div>
+
+    <section class="section-wrapper" style="flex-direction: column;">
+        <div class="bubble-container">
+            <div class="status-bubble"><span>Objetivo del Proyecto</span></div>
+        </div>
+        <h2 class="display-title" style="text-align: center;">Generar prospectos aptos para convertirse en <span class="gradient-text">socios de Jerárquicos.</span></h2>
+        
+        <div class="kinetic-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); max-width: 1300px;">
+            <div class="kinetic-card obj-card">
+                <i class="fa-solid fa-bullhorn obj-icon"></i>
+                <h3>Anuncios</h3>
+                <p>Captación estratégica en Google y Meta Ads.</p>
+            </div>
+            <div class="kinetic-card obj-card" style="border-top: 3px solid var(--magenta);">
+                <i class="fa-solid fa-robot obj-icon" style="color: var(--magenta);"></i>
+                <h3>IA de Filtrado</h3>
+                <p>Calificación automática semántica en CRM.</p>
+            </div>
+            <div class="kinetic-card obj-card" style="border-top: 3px solid var(--violet);">
+                <i class="fa-solid fa-chart-line obj-icon" style="color: var(--violet);"></i>
+                <h3>Reporte en tiempo real</h3>
+                <p>Datos precisos para tomar mejores decisiones.</p>
+            </div>
+            <div class="kinetic-card obj-card" style="border-top: 3px solid var(--gold);">
+                <i class="fa-solid fa-handshake obj-icon" style="color: var(--gold);"></i>
+                <h3>Cierre Comercial</h3>
+                <p>Orden de venta para maximizar conversiones.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrapper" style="flex-direction: column; background: rgba(82, 65, 176, 0.03);">
+        <div class="bubble-container">
+            <div class="status-bubble" style="border-color: var(--gold); background: rgba(223, 214, 181, 0.1);">
+                <span style="color: var(--gold);">Sobre los públicos objetivos</span>
+            </div>
+        </div>
+        <h2 class="display-title" style="text-align: center; max-width: 1000px;">La Arquitectura del <span class="gradient-text">Dolor y la Necesidad.</span></h2>
+        
+        <div class="kinetic-grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); max-width: 1100px;">
+            <div class="kinetic-card obj-card" style="text-align: left; padding: 40px;">
+                <i class="fa-solid fa-users-viewfinder obj-icon"></i>
+                <h3>Construcción de Audiencia</h3>
+                <p>Construimos públicos objetivos desde la perspectiva del <strong>"dolor y necesidades"</strong> que tienen cada uno de ellos.</p>
+            </div>
+            <div class="kinetic-card obj-card" style="text-align: left; padding: 40px; border-top: 3px solid var(--magenta);">
+                <i class="fa-solid fa-pen-nib obj-icon" style="color: var(--magenta);"></i>
+                <h3>Creativos con Estructura</h3>
+                <p>Estructura específica validada de venta. Sin esta psicología aplicada, la campaña fracasará.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrapper" style="flex-direction: column;">
+        <div class="bubble-container">
+            <div class="status-bubble" style="border-color: var(--cream); background: rgba(253, 250, 240, 0.15);">
+                <span style="color: var(--cream);">Sobre las herramientas</span>
+            </div>
+        </div>
+        <h2 class="display-title" style="text-align: center; max-width: 900px;">Infraestructura para la <span class="gradient-text">gestión de contactos.</span></h2>
+        <div class="kinetic-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); max-width: 1300px;">
+            <div class="kinetic-card obj-card"><i class="fa-brands fa-meta obj-icon"></i><h3>Meta Ads</h3><p>Campañas de generación de leads en Instagram y Facebook.</p></div>
+            <div class="kinetic-card obj-card" style="border-top: 3px solid var(--gold);"><i class="fa-brands fa-google obj-icon" style="color: var(--gold);"></i><h3>Google Ads</h3><p>Búsqueda intencional de alta calidad para salud.</p></div>
+            <div class="kinetic-card obj-card" style="border-top: 3px solid var(--magenta);"><i class="fa-solid fa-database obj-icon" style="color: var(--magenta);"></i><h3>CRM Go High Level</h3><p>El mejor CRM de venta consultiva para el orden comercial.</p></div>
+            <div class="kinetic-card obj-card" style="border-top: 3px solid var(--violet);"><i class="fa-solid fa-chart-column obj-icon" style="color: var(--violet);"></i><h3>Looker Studio</h3><p>Métricas clave en tiempo real para decisiones estratégicas.</p></div>
+            <div class="kinetic-card obj-card"><i class="fa-solid fa-robot obj-icon"></i><h3>IA Calificación</h3><p>Filtro automático: los vendedores solo hablan con leads aptos.</p></div>
+            <div class="kinetic-card obj-card" style="border-top: 3px solid var(--magenta);"><i class="fa-solid fa-clock-rotate-left obj-icon" style="color: var(--magenta);"></i><h3>IA Seguimiento</h3><p>Seguimiento persistente automático para no perder inversión.</p></div>
+        </div>
+    </section>
+
+    <section class="section-wrapper" style="flex-direction: column; background: radial-gradient(circle at 50% 50%, rgba(82, 65, 176, 0.05) 0%, transparent 80%);">
+        <div class="bubble-container"><div class="status-bubble" style="border-color: var(--gold); background: rgba(223, 214, 181, 0.1);"><span>Sobre los creativos</span></div></div>
+        <h2 class="display-title" style="text-align: center; max-width: 1000px;">El Laboratorio de <span class="gradient-text">Experimentación Visual.</span></h2>
+        
+        <div class="kinetic-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); max-width: 1300px;">
+            <div class="kinetic-card" style="padding: 40px; text-align: left;">
+                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 25px;">
+                    <i class="fa-solid fa-flask-vial" style="font-size: 2.5rem; color: var(--magenta);"></i>
+                    <h3 style="font-size: 1.4rem;">Noción Fundamental</h3>
+                </div>
+                <p>Partimos de un hecho: <strong>no sabemos qué va a funcionar</strong> hasta que testeamos múltiples creativos.</p>
+            </div>
+            <div class="kinetic-card" style="padding: 40px; text-align: left; border-top: 3px solid var(--violet);">
+                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 25px;">
+                    <i class="fa-solid fa-gauge-high" style="font-size: 2.5rem; color: var(--violet);"></i>
+                    <h3 style="font-size: 1.4rem;">Landings de Venta</h3>
+                </div>
+                <p>Para servicios complejos como la salud, las landings son fundamentales. Producimos y testeamos páginas en cuestión de <strong>horas</strong>.</p>
+                <div style="margin-top: 25px; background: rgba(255,255,255,0.05); height: 8px; border-radius: 10px; overflow: hidden;">
+                    <div style="height: 100%; background: var(--violet); width: 40%; border-radius: 10px; animation: loadingBar 3s infinite;"></div>
+                </div>
+            </div>
+            <div class="kinetic-card" style="padding: 40px; text-align: left; border-top: 3px solid var(--gold);">
+                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 25px;">
+                    <i class="fa-solid fa-brain" style="font-size: 2.5rem; color: var(--gold);"></i>
+                    <h3 style="font-size: 1.4rem;">El ¿Por qué?</h3>
+                </div>
+                <p>Testeamos para validar el <strong>"gancho" o hook</strong> que conecta con el dolor del potencial cliente antes de escalar la inversión.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrapper" style="flex-direction: column;">
+        <div class="bubble-container"><div class="status-bubble" style="border-color: var(--cream); background: rgba(253, 250, 240, 0.15);"><span>Sobre los costos de inversión</span></div></div>
+        <h2 class="display-title" style="text-align: center; max-width: 1000px;">¿Cuánto cuesta generar un <span class="gradient-text">nuevo socio?</span></h2>
+        <div class="kinetic-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); max-width: 1300px;">
+            <div class="kinetic-card" style="padding: 40px; text-align: left;"><i class="fa-solid fa-microchip obj-icon" style="color: var(--violet);"></i><h3>Plataformas</h3><p style="font-size: 0.85rem; opacity: 0.8;">Precio de conversación/formulario y costo por palabra elegida.</p></div>
+            <div class="kinetic-card" style="padding: 40px; text-align: left; border-top: 3px solid var(--magenta);"><i class="fa-solid fa-magnet obj-icon" style="color: var(--magenta);"></i><h3>Contenidos</h3><p style="font-size: 0.85rem;">Un contenido que enuncia el dolor inicial multiplica la conversión vs marca.</p></div>
+            <div class="kinetic-card" style="padding: 40px; text-align: left; border-top: 3px solid var(--gold);"><i class="fa-solid fa-hand-holding-heart obj-icon" style="color: var(--gold);"></i><h3>Oferta</h3><p style="font-size: 0.85rem;">Es clave la persuasión de los vendedores frente a la competencia.</p></div>
+        </div>
+        <div class="kinetic-card" style="width: 100%; margin-top: 50px; padding: 40px; background: linear-gradient(90deg, rgba(82, 65, 176, 0.1) 0%, rgba(188, 101, 222, 0.1) 100%); border: 1px solid var(--violet);">
+            <div style="display:flex; flex-wrap: wrap; align-items:center; gap:30px; justify-content:space-between;">
+                <div style="flex:1;">
+                    <h4 style="color: var(--gold); letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem;">El dato que conocemos</h4>
+                    <h3 style="font-size: 2.2rem; margin: 10px 0;">Referencia Santa Fe</h3>
+                    <p style="font-size: 1.4rem;">Conversación en WhatsApp: <span class="gradient-text" style="font-weight: 800;">$0,75 USD — $3 USD</span></p>
+                </div>
+                <div style="flex:1; padding-left: 30px; border-left: 1px solid rgba(255,255,255,0.1);">
+                    <p>¿Son todos calificados? <strong>No.</strong> Por eso es fundamental analizar el embudo y sus métricas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrapper">
+        <div class="half-width">
+            <div class="bubble-container" style="justify-content: flex-start;">
+                <div class="status-bubble" style="border-color: var(--violet); background: rgba(82, 65, 176, 0.1);">
+                    <span style="color: var(--violet);">Métricas de Proyección</span>
+                </div>
+            </div>
+            <h2 class="display-title">Simulación del <span class="gradient-text">Embudo.</span></h2>
+            <p style="font-size: 1.2rem; color: var(--cream); margin-bottom: 30px;">
+                Para realizar un trabajo serio, debemos contemplar estas mediciones. El <strong>CRM</strong> y el <strong>tablero de control</strong> nos permiten construir estos datos para optimizar la inversión socio tras socio.
+            </p>
+            <div class="kinetic-card" style="padding: 25px; border-left: 4px solid var(--gold); background: rgba(223, 214, 181, 0.05);">
+                <h4 style="color: var(--gold); margin-bottom: 10px;">Inversión: $1.000 USD</h4>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Costo estimado por conversación: $1 USD.</p>
+            </div>
+        </div>
+
+        <div class="half-width">
+            <div class="funnel-isometric-container">
+                <div class="funnel-step-wrap">
+                    <div class="step-info">Impresiones</div>
+                    <div class="step-shape s1">~100.000 Alcance</div>
+                    <div class="step-value"><span class="val-num">Potencial</span></div>
+                </div>
+                <div class="funnel-step-wrap">
+                    <div class="step-info">Conversaciones</div>
+                    <div class="step-shape s2">1.000 Leads</div>
+                    <div class="step-value"><span class="val-num">$1.000 USD</span></div>
+                </div>
+                <div class="funnel-step-wrap">
+                    <div class="step-info">Calificados</div>
+                    <div class="step-shape s3">300 Prospectos</div>
+                    <div class="step-value"><span class="val-num">30%</span><span class="val-pct">Tasa de Filtro</span></div>
+                </div>
+                <div class="funnel-step-wrap">
+                    <div class="step-info">Logradas</div>
+                    <div class="step-shape s4">15 Nuevos Socios</div>
+                    <div class="step-value"><span class="val-num">5%</span><span class="val-pct">Tasa de Cierre</span></div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 30px; font-weight: 700; color: var(--magenta); font-size: 1.2rem;">
+                Resultado Objetivo: 15 Conversiones Reales.
+            </p>
+        </div>
+    </section>
+
+    <section class="section-wrapper" style="flex-direction: column; text-align: center;">
+        <div class="bubble-container">
+            <div class="status-bubble" style="border-color: var(--magenta); background: rgba(188, 101, 222, 0.1);">
+                <span>Efectividad y Medición</span>
+            </div>
+        </div>
+        <h2 class="display-title" style="max-width: 900px; text-align: center;">Un trabajo serio exige <span class="gradient-text">mediciones reales.</span></h2>
+        
+        <div class="full-width" style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; align-items: stretch;">
+            <div class="kinetic-card" style="flex: 1; padding: 40px; background: rgba(255,255,255,0.02); display: flex; flex-direction: column; justify-content: center;">
+                <i class="fa-solid fa-circle-exclamation" style="font-size: 2.5rem; color: var(--gold); margin-bottom: 20px;"></i>
+                <p style="font-size: 1.25rem; line-height: 1.5; color: var(--cream);">Hoy el único dato en nuestro poder es el <strong>costo de conversación</strong>.</p>
+                <p style="margin-top: 15px; color: var(--text-dim);">Para ser certeros y efectivos, debemos construir las métricas restantes del embudo.</p>
+            </div>
+            <div class="kinetic-card" style="flex: 1.2; padding: 50px; border: 2px solid var(--magenta); background: rgba(82, 65, 176, 0.1);">
+                <h3 style="color: var(--magenta); font-size: 1.8rem; margin-bottom: 20px;">El Motor bi.lab</h3>
+                <p style="font-size: 1.1rem; color: var(--cream);">En este proceso, el <strong>CRM</strong> y el <strong>tablero de control</strong> son piezas clave: permitirán visibilidad total para la toma de decisiones basada en hechos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrapper">
+        <div class="full-width" style="margin-bottom: 50px;">
+            <div class="bubble-container" style="justify-content: flex-start;">
+                <div class="status-bubble" style="border-color: var(--gold); background: rgba(223, 214, 181, 0.1);">
+                    <span style="color: var(--gold);">Gestión Estratégica</span>
+                </div>
+            </div>
+            <h2 class="display-title">Arquitectura de Datos con CRM e IA.</h2>
+        </div>
+
+        <div class="half-width">
+            <h3 style="color: var(--gold); margin-bottom: 20px;">Pipeline de Oportunidades (GHL)</h3>
+            <p style="margin-bottom: 30px; font-size: 1rem; color: var(--text-dim);">Fundamental para ordenar el proceso comercial. La construcción de la arquitectura de datos es un activo de capital para la empresa.</p>
+            <div class="mockup-visual">
+                <div class="pipeline-demo">
+                    <div class="pipe-col">
+                        <small style="color:var(--gold)">Interesados</small>
+                        <div class="pipe-card">Juan P. - Integral</div>
+                        <div class="pipe-card">Marta G. - Familiar</div>
+                    </div>
+                    <div class="pipe-col">
+                        <small style="color:var(--magenta)">Calificado IA</small>
+                        <div class="pipe-card" style="border-color:var(--magenta)">Pedro L. - Plan Joven</div>
+                    </div>
+                    <div class="pipe-col">
+                        <small style="color:#4caf50">Cierre</small>
+                        <div class="pipe-card" style="border-color:#4caf50">Alba R. - Firma Lun.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="half-width">
+            <h3 style="color: var(--magenta); margin-bottom: 20px;">Clasificación Automática con IA</h3>
+            <p style="margin-bottom: 30px; font-size: 1rem; color: var(--text-dim);">La IA filtra a los curiosos y segmenta positivamente a los prospectos listos para comprar, ahorrando tiempo al equipo.</p>
+            <div class="mockup-visual">
+                <div class="chat-mockup">
+                    <div class="msg user">Hola, busco un plan de salud, tengo 25 años.</div>
+                    <div class="msg ia"><strong>IA bi.lab:</strong> Registrando dato... Usuario califica para <strong>Plan Joven</strong>. Notificando asesor.</div>
+                    <div class="msg user" style="margin-top:10px; opacity:0.5">Solo quería saber precios por curiosidad.</div>
+                    <div class="msg ia" style="background:transparent; border-color:#555; color:#888;"><strong>IA bi.lab:</strong> Lead marcado como "Curioso". Descartado.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrapper">
+        <div class="full-width">
+            <div class="bubble-container" style="justify-content: flex-start;">
+                <div class="status-bubble" style="border-color: var(--cream); background: rgba(253, 250, 240, 0.15);">
+                    <span style="color: var(--cream);">Nuestra Propuesta</span>
+                </div>
+            </div>
+            <h2 class="display-title">Servicio de <span class="gradient-text">Gestión Integral.</span></h2>
+        </div>
+        
+        <div class="half-width">
+            <div class="kinetic-card" style="padding: 40px; text-align: left;">
+                <ul style="list-style: none; font-size: 1.1rem; line-height: 1.8;">
+                    <li style="margin-bottom:12px;"><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> Guionado y curadoría de creativos</li>
+                    <li style="margin-bottom:12px;"><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> Gestión en Meta y Google Ads</li>
+                    <li style="margin-bottom:12px;"><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> Automatizaciones de IA en CRM</li>
+                    <li style="margin-bottom:12px;"><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> 3 capacitaciones al equipo de ventas</li>
+                    <li><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> Consultas técnicas en días laborales</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="half-width">
+            <div class="kinetic-card" style="padding: 50px; background: rgba(82, 65, 176, 0.1); border: 2px solid var(--violet);">
+                <span class="pre-title" style="color: var(--magenta); letter-spacing: 2px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;">Resultado Objetivo</span>
+                <h3 style="font-size: 2rem; margin: 15px 0; color: var(--gold);">Generar socios al menor costo posible.</h3>
+                <p style="color: var(--text-dim);">Somos una empresa que mira únicamente resultados reales y medibles.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-wrapper" style="flex-direction: column; text-align: center; border-bottom: none; background: radial-gradient(circle at 50% 100%, rgba(82, 65, 176, 0.1) 0%, transparent 70%); padding-bottom: 120px;">
+        <div class="bubble-container">
+            <div class="status-bubble" style="border-color: var(--gold); background: rgba(223, 214, 181, 0.1);">
+                <span style="color: var(--gold);">¿POR QUÉ BI.LAB?</span>
+            </div>
+        </div>
+        <h2 class="display-title" style="margin-bottom: 50px;">Expertos en crecimiento. Ya lo logramos con <span class="gradient-text">+25 empresas en LATAM.</span></h2>
+        
+        <div class="kinetic-card" style="width: 100%; max-width: 850px; padding: 80px 40px; border: 2px solid var(--gold); background: rgba(22, 21, 23, 0.85); margin: 0 auto 60px;">
+            <h2 style="font-size: clamp(4rem, 12vw, 6.5rem); margin-bottom: 10px; letter-spacing: -2px; font-family: var(--font-main); line-height: 1;">1.300.000 ARS</h2>
+            <p style="font-family: var(--font-main); color: var(--magenta); font-weight: 700; letter-spacing: 6px; text-transform: uppercase; font-size: 1.2rem;">SERVICIO MENSUAL</p>
+        </div>
+
+        <h3 class="display-title" style="font-size: 2.2rem; margin-bottom: 30px;">¿Avanzamos? Estamos listos para conseguir los leads que necesitás.</h3>
+
+        <div class="hero-links" style="justify-content: center;">
+            <a href="https://bilabagency.com" target="_blank" class="hero-link-btn">
+                <i class="fa-solid fa-globe"></i> bilabagency.com
+            </a>
+            <a href="https://www.instagram.com/we.are.bilab/" target="_blank" class="hero-link-btn">
+                <i class="fa-brands fa-instagram"></i> @we.are.bilab
+            </a>
+            <a href="https://wa.me/5493424485582" target="_blank" class="hero-link-btn">
+                <i class="fa-brands fa-whatsapp"></i> Bautista Veaute (Director)
+            </a>
+        </div>
+    </section>
+
+    <footer style="padding: 40px; text-align: center; opacity: 0.5; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.05);">
+        &copy; 2026 bi.lab | Business Intelligence & Growth Laboratory.
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.3;
+                this.vy = (Math.random() - 0.5) * 0.3;
+            }
+            update() {
+                this.x += this.vx; this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+        }
+        for(let i=0; i<80; i++) particles.push(new Particle());
+        function animate() {
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            particles.forEach((p, i) => {
+                p.update();
+                ctx.beginPath(); ctx.arc(p.x, p.y, 1, 0, Math.PI*2); ctx.fillStyle = '#BC65DE'; ctx.fill();
+                for(let j=i+1; j<particles.length; j++) {
+                    let p2 = particles[j];
+                    let dist = Math.hypot(p.x-p2.x, p.y-p2.y);
+                    if(dist < 150) {
+                        ctx.strokeStyle = `rgba(223,214,181, ${1 - dist/150})`;
+                        ctx.lineWidth = 0.5; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(p2.x,p2.y); ctx.stroke();
+                    }
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
