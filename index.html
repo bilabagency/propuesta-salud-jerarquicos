@@ -36,6 +36,54 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* --- PANTALLA DE SEGURIDAD --- */
+        #security-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-deep);
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease;
+        }
+        .lock-box {
+            text-align: center;
+            padding: 40px;
+            border: 1px solid var(--violet);
+            background: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            max-width: 400px;
+            width: 90%;
+        }
+        .lock-box h2 { font-family: var(--font-main); margin-bottom: 20px; color: var(--gold); }
+        .lock-box input {
+            width: 100%;
+            padding: 15px;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            outline: none;
+        }
+        .lock-box input:focus { border-color: var(--magenta); }
+        .lock-box button {
+            background: var(--magenta);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .lock-box button:hover { transform: scale(1.05); filter: brightness(1.2); }
+
         /* --- FONDO DINÁMICO --- */
         #bg-canvas {
             position: fixed;
@@ -58,133 +106,39 @@
         .full-width { width: 100%; }
         .half-width { width: 50%; padding: 20px; }
 
-        /* --- BURBUJA ANIMADA (PRETÍTULO) --- */
-        .bubble-container {
-            margin-bottom: 30px;
-            display: flex;
-            justify-content: center;
-        }
-
+        .bubble-container { margin-bottom: 30px; display: flex; justify-content: center; }
         .status-bubble {
-            display: inline-block;
-            padding: 10px 25px;
-            border: 2px solid var(--magenta);
-            border-radius: 50px;
-            background: rgba(188, 101, 222, 0.1);
-            box-shadow: 0 0 15px rgba(188, 101, 222, 0.3);
+            display: inline-block; padding: 10px 25px; border: 2px solid var(--magenta); border-radius: 50px;
+            background: rgba(188, 101, 222, 0.1); box-shadow: 0 0 15px rgba(188, 101, 222, 0.3);
             animation: floatBubble 3s ease-in-out infinite, glowPulse 2s infinite alternate;
         }
+        .status-bubble span { font-family: var(--font-main); color: var(--cream); text-transform: uppercase; letter-spacing: 3px; font-weight: 700; font-size: 0.8rem; }
 
-        .status-bubble span {
-            font-family: var(--font-main);
-            color: var(--cream);
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            font-weight: 700;
-            font-size: 0.8rem;
-        }
+        @keyframes floatBubble { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        @keyframes glowPulse { from { box-shadow: 0 0 10px rgba(188, 101, 222, 0.2); border-color: var(--magenta); } to { box-shadow: 0 0 25px rgba(188, 101, 222, 0.6); border-color: #e099ff; } }
 
-        @keyframes floatBubble {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
-
-        @keyframes glowPulse {
-            from { box-shadow: 0 0 10px rgba(188, 101, 222, 0.2); border-color: var(--magenta); }
-            to { box-shadow: 0 0 25px rgba(188, 101, 222, 0.6); border-color: #e099ff; }
-        }
-
-        /* --- TIPOGRAFÍA --- */
         h1, h2, h3 { font-family: var(--font-main); }
-        .display-title {
-            font-size: clamp(2.5rem, 5vw, 4.5rem);
-            line-height: 1.1;
-            font-weight: 700;
-            margin-bottom: 30px;
-        }
-        .gradient-text {
-            background: linear-gradient(90deg, var(--gold), var(--magenta));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+        .display-title { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.1; font-weight: 700; margin-bottom: 30px; }
+        .gradient-text { background: linear-gradient(90deg, var(--gold), var(--magenta)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-        /* --- PORTADA --- */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 0 8%;
-            position: relative;
-        }
-        .hero-logos {
-            display: flex;
-            align-items: center; gap: 30px; margin-bottom: 50px;
-        }
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 0 8%; position: relative; }
+        .hero-logos { display: flex; align-items: center; gap: 30px; margin-bottom: 50px; }
         .hero-logos img { height: 50px; opacity: 0.9; }
         .hero-logos .separator { width: 2px; height: 40px; background: var(--violet); }
-        
-        .hero p { 
-            max-width: 900px; font-size: 1.9rem; color: var(--cream); 
-            line-height: 1.3; font-weight: 500; margin-top: 25px;
-            text-shadow: 0 4px 15px rgba(0,0,0,0.8);
-        }
+        .hero p { max-width: 900px; font-size: 1.9rem; color: var(--cream); line-height: 1.3; font-weight: 500; margin-top: 25px; text-shadow: 0 4px 15px rgba(0,0,0,0.8); }
 
-        /* --- BOTONES DE CONTACTO (NUEVO) --- */
-        .hero-links {
-            display: flex;
-            gap: 20px;
-            margin-top: 40px;
-            flex-wrap: wrap;
-        }
+        .hero-links { display: flex; gap: 20px; margin-top: 40px; flex-wrap: wrap; }
         .hero-link-btn {
-            text-decoration: none;
-            color: var(--cream);
-            font-family: var(--font-main);
-            font-weight: 600;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 25px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 50px;
-            transition: var(--transition);
-            backdrop-filter: blur(5px);
+            text-decoration: none; color: var(--cream); font-family: var(--font-main); font-weight: 600; font-size: 0.9rem;
+            display: flex; align-items: center; gap: 10px; padding: 12px 25px; background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 50px; transition: var(--transition); backdrop-filter: blur(5px);
         }
-        .hero-link-btn:hover {
-            transform: scale(1.1);
-            border-color: var(--magenta);
-            background: rgba(188, 101, 222, 0.1);
-            color: var(--magenta);
-            box-shadow: 0 10px 25px rgba(188, 101, 222, 0.2);
-        }
-        .hero-link-btn i {
-            color: var(--gold);
-            font-size: 1.1rem;
-        }
+        .hero-link-btn:hover { transform: scale(1.1); border-color: var(--magenta); background: rgba(188, 101, 222, 0.1); color: var(--magenta); box-shadow: 0 10px 25px rgba(188, 101, 222, 0.2); }
+        .hero-link-btn i { color: var(--gold); font-size: 1.1rem; }
 
-        /* --- TARJETAS CINÉTICAS --- */
-        .kinetic-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 30px; width: 100%; margin-top: 50px;
-        }
-
-        .kinetic-card {
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 20px; overflow: hidden;
-            transition: var(--transition); cursor: pointer;
-            position: relative; z-index: 1;
-        }
-
-        .kinetic-card:hover {
-            transform: scale(1.15); z-index: 10;
-            border-color: var(--gold); box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9);
-        }
-
+        .kinetic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; width: 100%; margin-top: 50px; }
+        .kinetic-card { background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; overflow: hidden; transition: var(--transition); cursor: pointer; position: relative; z-index: 1; }
+        .kinetic-card:hover { transform: scale(1.15); z-index: 10; border-color: var(--gold); box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9); }
         .team-img-box { height: 320px; overflow: hidden; background: #111; }
         .team-img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: 0.5s; }
         .kinetic-card:hover .team-img { filter: grayscale(0%); transform: scale(1.05); }
@@ -194,7 +148,6 @@
         .obj-icon { font-size: 3rem; color: var(--gold); margin-bottom: 25px; transition: 0.3s; }
         .kinetic-card:hover .obj-icon { color: var(--magenta); transform: translateY(-10px); }
 
-        /* --- MARQUEE DE LOGOS --- */
         .marquee { overflow: hidden; padding: 80px 0; background: rgba(255,255,255,0.02); white-space: nowrap; position: relative; }
         .marquee-content { display: inline-flex; animation: scroll 60s linear infinite; gap: 40px; align-items: center; }
         .logo-box { background: #FFFFFF; padding: 15px 30px; border-radius: 12px; display: flex; align-items: center; justify-content: center; height: 90px; min-width: 200px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
@@ -202,7 +155,6 @@
         .fix-white { filter: brightness(0) !important; opacity: 0.9; }
         @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-        /* --- EMBUDO VISUAL --- */
         .funnel-isometric-container { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 20px 0; }
         .funnel-step-wrap { width: 100%; display: flex; align-items: center; margin-bottom: 10px; position: relative; }
         .step-info { flex: 1; text-align: right; padding-right: 30px; font-family: var(--font-main); color: var(--text-dim); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
@@ -216,22 +168,8 @@
         .val-num { font-family: var(--font-main); font-weight: 700; font-size: 1.1rem; color: var(--cream); }
         .val-pct { background: rgba(188, 101, 222, 0.2); color: var(--magenta); padding: 4px 10px; border-radius: 4px; font-weight: 700; font-size: 0.85rem; border: 1px solid rgba(188, 101, 222, 0.3); }
 
-        /* --- MOCKUPS SECCION 11 --- */
-        .mockup-visual {
-            background: #0d0d0f;
-            border: 1px solid #333;
-            border-radius: 15px;
-            padding: 20px;
-            transition: var(--transition);
-            cursor: pointer;
-            width: 100%;
-        }
-        .mockup-visual:hover {
-            transform: scale(1.1);
-            border-color: var(--magenta);
-            box-shadow: 0 30px 60px rgba(0,0,0,0.7);
-            z-index: 5;
-        }
+        .mockup-visual { background: #0d0d0f; border: 1px solid #333; border-radius: 15px; padding: 20px; transition: var(--transition); cursor: pointer; width: 100%; }
+        .mockup-visual:hover { transform: scale(1.1); border-color: var(--magenta); box-shadow: 0 30px 60px rgba(0,0,0,0.7); z-index: 5; }
         .pipeline-demo { display: flex; gap: 10px; overflow-x: auto; }
         .pipe-col { flex: 1; min-width: 140px; background: rgba(255,255,255,0.02); padding: 10px; border-radius: 8px; }
         .pipe-card { background: #222; padding: 8px; margin-bottom: 8px; border-radius: 4px; font-size: 0.75rem; border-left: 3px solid var(--violet); }
@@ -240,7 +178,6 @@
         .msg.user { background: #333; margin-right: auto; }
         .msg.ia { background: rgba(188, 101, 222, 0.1); border-left: 3px solid var(--magenta); margin-left: auto; color: var(--gold); }
 
-        /* --- PRECIO --- */
         .price-section { background: linear-gradient(90deg, #1a1033 0%, #050505 100%); padding: 100px 8%; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
         
         @keyframes loadingBar { 0% { width: 10%; } 50% { width: 90%; } 100% { width: 10%; } }
@@ -254,6 +191,17 @@
     </style>
 </head>
 <body>
+
+    <div id="security-overlay">
+        <img src="https://wearebilab.com/img/logo.svg" alt="bi.lab" style="height: 40px; margin-bottom: 30px;">
+        <div class="lock-box">
+            <h2>Acceso Privado</h2>
+            <p style="color: var(--text-dim); font-size: 0.8rem; margin-bottom: 20px;">Esta propuesta es confidencial para Jerárquicos.</p>
+            <input type="password" id="pass-input" placeholder="Ingresá la contraseña" onkeypress="handleKey(event)">
+            <button onclick="checkAccess()">Entrar</button>
+            <p id="error-msg" style="color: #ff4d4d; font-size: 0.8rem; margin-top: 15px; display: none;">Contraseña incorrecta. Reintentá.</p>
+        </div>
+    </div>
 
     <canvas id="bg-canvas"></canvas>
 
@@ -290,7 +238,7 @@
                 </div>
             </div>
             <h2 class="display-title" style="font-size: 3rem;">Expertos en IA y Procesos Comerciales.</h2>
-            <p style="font-size: 1.2rem; max-width: 800px; margin-bottom: 40px;">Somos una empresa dedicada únicamente a la generación de leads. Somos expertos en IA y procesos comerciales. Actualmente prestamos servicio a empresas de Argentina, Uruguay y México.</p>
+            <p style="font-size: 1.2rem; max-width: 800px; margin-bottom: 40px;">Somos una empresa dedicada únicamente a la generación de leads. Somos expertos en IA y procesos comerciales.</p>
         </div>
 
         <div class="kinetic-grid">
@@ -348,63 +296,27 @@
     </div>
 
     <section class="section-wrapper" style="flex-direction: column;">
-        <div class="bubble-container">
-            <div class="status-bubble"><span>Objetivo del Proyecto</span></div>
-        </div>
+        <div class="bubble-container"><div class="status-bubble"><span>Objetivo del Proyecto</span></div></div>
         <h2 class="display-title" style="text-align: center;">Generar prospectos aptos para convertirse en <span class="gradient-text">socios de Jerárquicos.</span></h2>
-        
         <div class="kinetic-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); max-width: 1300px;">
-            <div class="kinetic-card obj-card">
-                <i class="fa-solid fa-bullhorn obj-icon"></i>
-                <h3>Anuncios</h3>
-                <p>Captación estratégica en Google y Meta Ads.</p>
-            </div>
-            <div class="kinetic-card obj-card" style="border-top: 3px solid var(--magenta);">
-                <i class="fa-solid fa-robot obj-icon" style="color: var(--magenta);"></i>
-                <h3>IA de Filtrado</h3>
-                <p>Calificación automática semántica en CRM.</p>
-            </div>
-            <div class="kinetic-card obj-card" style="border-top: 3px solid var(--violet);">
-                <i class="fa-solid fa-chart-line obj-icon" style="color: var(--violet);"></i>
-                <h3>Reporte en tiempo real</h3>
-                <p>Datos precisos para tomar mejores decisiones.</p>
-            </div>
-            <div class="kinetic-card obj-card" style="border-top: 3px solid var(--gold);">
-                <i class="fa-solid fa-handshake obj-icon" style="color: var(--gold);"></i>
-                <h3>Cierre Comercial</h3>
-                <p>Orden de venta para maximizar conversiones.</p>
-            </div>
+            <div class="kinetic-card obj-card"><i class="fa-solid fa-bullhorn obj-icon"></i><h3>Anuncios</h3><p>Captación estratégica en Google y Meta Ads.</p></div>
+            <div class="kinetic-card obj-card" style="border-top: 3px solid var(--magenta);"><i class="fa-solid fa-robot obj-icon" style="color: var(--magenta);"></i><h3>IA de Filtrado</h3><p>Calificación automática semántica en CRM.</p></div>
+            <div class="kinetic-card obj-card" style="border-top: 3px solid var(--violet);"><i class="fa-solid fa-chart-line obj-icon" style="color: var(--violet);"></i><h3>Reporte en tiempo real</h3><p>Datos precisos para tomar mejores decisiones.</p></div>
+            <div class="kinetic-card obj-card" style="border-top: 3px solid var(--gold);"><i class="fa-solid fa-handshake obj-icon" style="color: var(--gold);"></i><h3>Cierre Comercial</h3><p>Orden de venta para maximizar conversiones.</p></div>
         </div>
     </section>
 
     <section class="section-wrapper" style="flex-direction: column; background: rgba(82, 65, 176, 0.03);">
-        <div class="bubble-container">
-            <div class="status-bubble" style="border-color: var(--gold); background: rgba(223, 214, 181, 0.1);">
-                <span style="color: var(--gold);">Sobre los públicos objetivos</span>
-            </div>
-        </div>
+        <div class="bubble-container"><div class="status-bubble" style="border-color: var(--gold); background: rgba(223, 214, 181, 0.1);"><span>Sobre los públicos objetivos</span></div></div>
         <h2 class="display-title" style="text-align: center; max-width: 1000px;">La Arquitectura del <span class="gradient-text">Dolor y la Necesidad.</span></h2>
-        
         <div class="kinetic-grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); max-width: 1100px;">
-            <div class="kinetic-card obj-card" style="text-align: left; padding: 40px;">
-                <i class="fa-solid fa-users-viewfinder obj-icon"></i>
-                <h3>Construcción de Audiencia</h3>
-                <p>Construimos públicos objetivos desde la perspectiva del <strong>"dolor y necesidades"</strong> que tienen cada uno de ellos.</p>
-            </div>
-            <div class="kinetic-card obj-card" style="text-align: left; padding: 40px; border-top: 3px solid var(--magenta);">
-                <i class="fa-solid fa-pen-nib obj-icon" style="color: var(--magenta);"></i>
-                <h3>Creativos con Estructura</h3>
-                <p>Estructura específica validada de venta. Sin esta psicología aplicada, la campaña fracasará.</p>
-            </div>
+            <div class="kinetic-card obj-card" style="text-align: left; padding: 40px;"><i class="fa-solid fa-users-viewfinder obj-icon"></i><h3>Construcción de Audiencia</h3><p>Construimos públicos desde la perspectiva del <strong>"dolor y necesidades"</strong> reales.</p></div>
+            <div class="kinetic-card obj-card" style="text-align: left; padding: 40px; border-top: 3px solid var(--magenta);"><i class="fa-solid fa-pen-nib obj-icon" style="color: var(--magenta);"></i><h3>Creativos con Estructura</h3><p>Estructura validada de venta. Sin esta psicología aplicada, la campaña fracasará.</p></div>
         </div>
     </section>
 
     <section class="section-wrapper" style="flex-direction: column;">
-        <div class="bubble-container">
-            <div class="status-bubble" style="border-color: var(--cream); background: rgba(253, 250, 240, 0.15);">
-                <span style="color: var(--cream);">Sobre las herramientas</span>
-            </div>
-        </div>
+        <div class="bubble-container"><div class="status-bubble" style="border-color: var(--cream); background: rgba(253, 250, 240, 0.15);"><span>Sobre las herramientas</span></div></div>
         <h2 class="display-title" style="text-align: center; max-width: 900px;">Infraestructura para la <span class="gradient-text">gestión de contactos.</span></h2>
         <div class="kinetic-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); max-width: 1300px;">
             <div class="kinetic-card obj-card"><i class="fa-brands fa-meta obj-icon"></i><h3>Meta Ads</h3><p>Campañas de generación de leads en Instagram y Facebook.</p></div>
@@ -419,32 +331,12 @@
     <section class="section-wrapper" style="flex-direction: column; background: radial-gradient(circle at 50% 50%, rgba(82, 65, 176, 0.05) 0%, transparent 80%);">
         <div class="bubble-container"><div class="status-bubble" style="border-color: var(--gold); background: rgba(223, 214, 181, 0.1);"><span>Sobre los creativos</span></div></div>
         <h2 class="display-title" style="text-align: center; max-width: 1000px;">El Laboratorio de <span class="gradient-text">Experimentación Visual.</span></h2>
-        
         <div class="kinetic-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); max-width: 1300px;">
-            <div class="kinetic-card" style="padding: 40px; text-align: left;">
-                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 25px;">
-                    <i class="fa-solid fa-flask-vial" style="font-size: 2.5rem; color: var(--magenta);"></i>
-                    <h3 style="font-size: 1.4rem;">Noción Fundamental</h3>
-                </div>
-                <p>Partimos de un hecho: <strong>no sabemos qué va a funcionar</strong> hasta que testeamos múltiples creativos.</p>
+            <div class="kinetic-card" style="padding: 40px; text-align: left;"><i class="fa-solid fa-flask-vial" style="font-size: 2.5rem; color: var(--magenta); margin-bottom:20px;"></i><h3>Noción Fundamental</h3><p>Partimos de un hecho: <strong>no sabemos qué va a funcionar</strong> hasta que testeamos múltiples creativos.</p></div>
+            <div class="kinetic-card" style="padding: 40px; text-align: left; border-top: 3px solid var(--violet);"><i class="fa-solid fa-gauge-high" style="font-size: 2.5rem; color: var(--violet); margin-bottom:20px;"></i><h3>Landings de Venta</h3><p>Producimos y testeamos páginas en cuestión de <strong>horas</strong>.</p>
+                <div style="margin-top: 25px; background: rgba(255,255,255,0.05); height: 8px; border-radius: 10px; overflow: hidden;"><div style="height: 100%; background: var(--violet); width: 40%; animation: loadingBar 3s infinite;"></div></div>
             </div>
-            <div class="kinetic-card" style="padding: 40px; text-align: left; border-top: 3px solid var(--violet);">
-                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 25px;">
-                    <i class="fa-solid fa-gauge-high" style="font-size: 2.5rem; color: var(--violet);"></i>
-                    <h3 style="font-size: 1.4rem;">Landings de Venta</h3>
-                </div>
-                <p>Para servicios complejos como la salud, las landings son fundamentales. Producimos y testeamos páginas en cuestión de <strong>horas</strong>.</p>
-                <div style="margin-top: 25px; background: rgba(255,255,255,0.05); height: 8px; border-radius: 10px; overflow: hidden;">
-                    <div style="height: 100%; background: var(--violet); width: 40%; border-radius: 10px; animation: loadingBar 3s infinite;"></div>
-                </div>
-            </div>
-            <div class="kinetic-card" style="padding: 40px; text-align: left; border-top: 3px solid var(--gold);">
-                <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 25px;">
-                    <i class="fa-solid fa-brain" style="font-size: 2.5rem; color: var(--gold);"></i>
-                    <h3 style="font-size: 1.4rem;">El ¿Por qué?</h3>
-                </div>
-                <p>Testeamos para validar el <strong>"gancho" o hook</strong> que conecta con el dolor del potencial cliente antes de escalar la inversión.</p>
-            </div>
+            <div class="kinetic-card" style="padding: 40px; text-align: left; border-top: 3px solid var(--gold);"><i class="fa-solid fa-brain" style="font-size: 2.5rem; color: var(--gold); margin-bottom:20px;"></i><h3>El ¿Por qué?</h3><p>Testeamos para validar el <strong>"gancho" o hook</strong> que conecta con el dolor.</p></div>
         </div>
     </section>
 
@@ -452,174 +344,71 @@
         <div class="bubble-container"><div class="status-bubble" style="border-color: var(--cream); background: rgba(253, 250, 240, 0.15);"><span>Sobre los costos de inversión</span></div></div>
         <h2 class="display-title" style="text-align: center; max-width: 1000px;">¿Cuánto cuesta generar un <span class="gradient-text">nuevo socio?</span></h2>
         <div class="kinetic-grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); max-width: 1300px;">
-            <div class="kinetic-card" style="padding: 40px; text-align: left;"><i class="fa-solid fa-microchip obj-icon" style="color: var(--violet);"></i><h3>Plataformas</h3><p style="font-size: 0.85rem; opacity: 0.8;">Precio de conversación/formulario y costo por palabra elegida.</p></div>
+            <div class="kinetic-card" style="padding: 40px; text-align: left;"><i class="fa-solid fa-microchip obj-icon" style="color: var(--violet);"></i><h3>Plataformas</h3><p style="font-size: 0.85rem; opacity: 0.8;">Precio de conversación/formulario y palabra elegida.</p></div>
             <div class="kinetic-card" style="padding: 40px; text-align: left; border-top: 3px solid var(--magenta);"><i class="fa-solid fa-magnet obj-icon" style="color: var(--magenta);"></i><h3>Contenidos</h3><p style="font-size: 0.85rem;">Un contenido que enuncia el dolor inicial multiplica la conversión vs marca.</p></div>
             <div class="kinetic-card" style="padding: 40px; text-align: left; border-top: 3px solid var(--gold);"><i class="fa-solid fa-hand-holding-heart obj-icon" style="color: var(--gold);"></i><h3>Oferta</h3><p style="font-size: 0.85rem;">Es clave la persuasión de los vendedores frente a la competencia.</p></div>
         </div>
         <div class="kinetic-card" style="width: 100%; margin-top: 50px; padding: 40px; background: linear-gradient(90deg, rgba(82, 65, 176, 0.1) 0%, rgba(188, 101, 222, 0.1) 100%); border: 1px solid var(--violet);">
             <div style="display:flex; flex-wrap: wrap; align-items:center; gap:30px; justify-content:space-between;">
-                <div style="flex:1;">
-                    <h4 style="color: var(--gold); letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem;">El dato que conocemos</h4>
-                    <h3 style="font-size: 2.2rem; margin: 10px 0;">Referencia Santa Fe</h3>
-                    <p style="font-size: 1.4rem;">Conversación en WhatsApp: <span class="gradient-text" style="font-weight: 800;">$0,75 USD — $3 USD</span></p>
-                </div>
-                <div style="flex:1; padding-left: 30px; border-left: 1px solid rgba(255,255,255,0.1);">
-                    <p>¿Son todos calificados? <strong>No.</strong> Por eso es fundamental analizar el embudo y sus métricas.</p>
-                </div>
+                <div style="flex:1;"><h4 style="color: var(--gold); letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem;">El dato que conocemos</h4><h3 style="font-size: 2.2rem; margin: 10px 0;">Referencia Santa Fe</h3><p style="font-size: 1.4rem;">Conversación en WhatsApp: <span class="gradient-text" style="font-weight: 800;">$0,75 USD — $3 USD</span></p></div>
+                <div style="flex:1; padding-left: 30px; border-left: 1px solid rgba(255,255,255,0.1);"><p>¿Son todos calificados? <strong>No.</strong> Por eso es fundamental analizar el embudo y sus métricas.</p></div>
             </div>
         </div>
     </section>
 
     <section class="section-wrapper">
         <div class="half-width">
-            <div class="bubble-container" style="justify-content: flex-start;">
-                <div class="status-bubble" style="border-color: var(--violet); background: rgba(82, 65, 176, 0.1);">
-                    <span style="color: var(--violet);">Métricas de Proyección</span>
-                </div>
-            </div>
+            <div class="bubble-container" style="justify-content: flex-start;"><div class="status-bubble" style="border-color: var(--violet); background: rgba(82, 65, 176, 0.1);"><span>Métricas de Proyección</span></div></div>
             <h2 class="display-title">Simulación del <span class="gradient-text">Embudo.</span></h2>
-            <p style="font-size: 1.2rem; color: var(--cream); margin-bottom: 30px;">
-                Para realizar un trabajo serio, debemos contemplar estas mediciones. El <strong>CRM</strong> y el <strong>tablero de control</strong> nos permiten construir estos datos para optimizar la inversión socio tras socio.
-            </p>
-            <div class="kinetic-card" style="padding: 25px; border-left: 4px solid var(--gold); background: rgba(223, 214, 181, 0.05);">
-                <h4 style="color: var(--gold); margin-bottom: 10px;">Inversión: $1.000 USD</h4>
-                <p style="font-size: 0.9rem; opacity: 0.8;">Costo estimado por conversación: $1 USD.</p>
-            </div>
+            <p style="font-size: 1.2rem; color: var(--cream); margin-bottom: 30px;">Para realizar un trabajo serio, debemos contemplar estas mediciones socio tras socio.</p>
+            <div class="kinetic-card" style="padding: 25px; border-left: 4px solid var(--gold); background: rgba(223, 214, 181, 0.05);"><h4 style="color: var(--gold); margin-bottom: 10px;">Inversión: $1.000 USD</h4><p style="font-size: 0.9rem; opacity: 0.8;">Costo conversación: $1 USD.</p></div>
         </div>
-
         <div class="half-width">
             <div class="funnel-isometric-container">
-                <div class="funnel-step-wrap">
-                    <div class="step-info">Impresiones</div>
-                    <div class="step-shape s1">~100.000 Alcance</div>
-                    <div class="step-value"><span class="val-num">Potencial</span></div>
-                </div>
-                <div class="funnel-step-wrap">
-                    <div class="step-info">Conversaciones</div>
-                    <div class="step-shape s2">1.000 Leads</div>
-                    <div class="step-value"><span class="val-num">$1.000 USD</span></div>
-                </div>
-                <div class="funnel-step-wrap">
-                    <div class="step-info">Calificados</div>
-                    <div class="step-shape s3">300 Prospectos</div>
-                    <div class="step-value"><span class="val-num">30%</span><span class="val-pct">Tasa de Filtro</span></div>
-                </div>
-                <div class="funnel-step-wrap">
-                    <div class="step-info">Logradas</div>
-                    <div class="step-shape s4">15 Nuevos Socios</div>
-                    <div class="step-value"><span class="val-num">5%</span><span class="val-pct">Tasa de Cierre</span></div>
-                </div>
+                <div class="funnel-step-wrap"><div class="step-info">Impresiones</div><div class="step-shape s1">~100.000 Alcance</div></div>
+                <div class="funnel-step-wrap"><div class="step-info">Conversaciones</div><div class="step-shape s2">1.000 Leads</div></div>
+                <div class="funnel-step-wrap"><div class="step-info">Calificados</div><div class="step-shape s3">300 Prospectos <span class="val-pct">30%</span></div></div>
+                <div class="funnel-step-wrap"><div class="step-info">Logradas</div><div class="step-shape s4">15 Nuevos Socios <span class="val-pct">5%</span></div></div>
             </div>
-            <p style="text-align: center; margin-top: 30px; font-weight: 700; color: var(--magenta); font-size: 1.2rem;">
-                Resultado Objetivo: 15 Conversiones Reales.
-            </p>
         </div>
     </section>
 
     <section class="section-wrapper" style="flex-direction: column; text-align: center;">
-        <div class="bubble-container">
-            <div class="status-bubble" style="border-color: var(--magenta); background: rgba(188, 101, 222, 0.1);">
-                <span>Efectividad y Medición</span>
-            </div>
-        </div>
+        <div class="bubble-container"><div class="status-bubble" style="border-color: var(--magenta); background: rgba(188, 101, 222, 0.1);"><span>Efectividad y Medición</span></div></div>
         <h2 class="display-title" style="max-width: 900px; text-align: center;">Un trabajo serio exige <span class="gradient-text">mediciones reales.</span></h2>
-        
         <div class="full-width" style="display: flex; flex-wrap: wrap; gap: 40px; margin-top: 40px; align-items: stretch;">
-            <div class="kinetic-card" style="flex: 1; padding: 40px; background: rgba(255,255,255,0.02); display: flex; flex-direction: column; justify-content: center;">
-                <i class="fa-solid fa-circle-exclamation" style="font-size: 2.5rem; color: var(--gold); margin-bottom: 20px;"></i>
-                <p style="font-size: 1.25rem; line-height: 1.5; color: var(--cream);">Hoy el único dato en nuestro poder es el <strong>costo de conversación</strong>.</p>
-                <p style="margin-top: 15px; color: var(--text-dim);">Para ser certeros y efectivos, debemos construir las métricas restantes del embudo.</p>
-            </div>
-            <div class="kinetic-card" style="flex: 1.2; padding: 50px; border: 2px solid var(--magenta); background: rgba(82, 65, 176, 0.1);">
-                <h3 style="color: var(--magenta); font-size: 1.8rem; margin-bottom: 20px;">El Motor bi.lab</h3>
-                <p style="font-size: 1.1rem; color: var(--cream);">En este proceso, el <strong>CRM</strong> y el <strong>tablero de control</strong> son piezas clave: permitirán visibilidad total para la toma de decisiones basada en hechos.</p>
-            </div>
+            <div class="kinetic-card" style="flex: 1; padding: 40px; background: rgba(255,255,255,0.02); display: flex; flex-direction: column; justify-content: center;"><i class="fa-solid fa-circle-exclamation" style="font-size: 2.5rem; color: var(--gold); margin-bottom: 20px;"></i><p style="font-size: 1.25rem; line-height: 1.5; color: var(--cream);">Hoy el único dato en nuestro poder es el <strong>costo de conversación</strong>.</p></div>
+            <div class="kinetic-card" style="flex: 1.2; padding: 50px; border: 2px solid var(--magenta); background: rgba(82, 65, 176, 0.1);"><h3 style="color: var(--magenta); font-size: 1.8rem; margin-bottom: 20px;">El Motor bi.lab</h3><p style="font-size: 1.1rem; color: var(--cream);">El <strong>CRM</strong> y el <strong>tablero</strong> permitirán visibilidad total para decisiones basadas en hechos.</p></div>
         </div>
     </section>
 
     <section class="section-wrapper">
         <div class="full-width" style="margin-bottom: 50px;">
-            <div class="bubble-container" style="justify-content: flex-start;">
-                <div class="status-bubble" style="border-color: var(--gold); background: rgba(223, 214, 181, 0.1);">
-                    <span style="color: var(--gold);">Gestión Estratégica</span>
-                </div>
-            </div>
+            <div class="bubble-container" style="justify-content: flex-start;"><div class="status-bubble" style="border-color: var(--gold); background: rgba(223, 214, 181, 0.1);"><span>Gestión Estratégica</span></div></div>
             <h2 class="display-title">Arquitectura de Datos con CRM e IA.</h2>
         </div>
-
         <div class="half-width">
             <h3 style="color: var(--gold); margin-bottom: 20px;">Pipeline de Oportunidades (GHL)</h3>
-            <p style="margin-bottom: 30px; font-size: 1rem; color: var(--text-dim);">Fundamental para ordenar el proceso comercial. La construcción de la arquitectura de datos es un activo de capital para la empresa.</p>
-            <div class="mockup-visual">
-                <div class="pipeline-demo">
-                    <div class="pipe-col">
-                        <small style="color:var(--gold)">Interesados</small>
-                        <div class="pipe-card">Juan P. - Integral</div>
-                        <div class="pipe-card">Marta G. - Familiar</div>
-                    </div>
-                    <div class="pipe-col">
-                        <small style="color:var(--magenta)">Calificado IA</small>
-                        <div class="pipe-card" style="border-color:var(--magenta)">Pedro L. - Plan Joven</div>
-                    </div>
-                    <div class="pipe-col">
-                        <small style="color:#4caf50">Cierre</small>
-                        <div class="pipe-card" style="border-color:#4caf50">Alba R. - Firma Lun.</div>
-                    </div>
-                </div>
-            </div>
+            <div class="mockup-visual"><div class="pipeline-demo"><div class="pipe-col"><small style="color:var(--gold)">Interesados</small><div class="pipe-card">Juan P. - Integral</div></div><div class="pipe-col"><small style="color:var(--magenta)">Calificado IA</small><div class="pipe-card" style="border-color:var(--magenta)">Pedro L. - Plan Joven</div></div><div class="pipe-col"><small style="color:#4caf50">Cierre</small><div class="pipe-card" style="border-color:#4caf50">Alba R. - Firma Lun.</div></div></div></div>
         </div>
-
         <div class="half-width">
             <h3 style="color: var(--magenta); margin-bottom: 20px;">Clasificación Automática con IA</h3>
-            <p style="margin-bottom: 30px; font-size: 1rem; color: var(--text-dim);">La IA filtra a los curiosos y segmenta positivamente a los prospectos listos para comprar, ahorrando tiempo al equipo.</p>
-            <div class="mockup-visual">
-                <div class="chat-mockup">
-                    <div class="msg user">Hola, busco un plan de salud, tengo 25 años.</div>
-                    <div class="msg ia"><strong>IA bi.lab:</strong> Registrando dato... Usuario califica para <strong>Plan Joven</strong>. Notificando asesor.</div>
-                    <div class="msg user" style="margin-top:10px; opacity:0.5">Solo quería saber precios por curiosidad.</div>
-                    <div class="msg ia" style="background:transparent; border-color:#555; color:#888;"><strong>IA bi.lab:</strong> Lead marcado como "Curioso". Descartado.</div>
-                </div>
-            </div>
+            <div class="mockup-visual"><div class="chat-mockup"><div class="msg user">Hola, busco un plan de salud, tengo 25 años.</div><div class="msg ia"><strong>IA bi.lab:</strong> Usuario califica para <strong>Plan Joven</strong>.</div></div></div>
         </div>
     </section>
 
     <section class="section-wrapper">
-        <div class="full-width">
-            <div class="bubble-container" style="justify-content: flex-start;">
-                <div class="status-bubble" style="border-color: var(--cream); background: rgba(253, 250, 240, 0.15);">
-                    <span style="color: var(--cream);">Nuestra Propuesta</span>
-                </div>
-            </div>
-            <h2 class="display-title">Servicio de <span class="gradient-text">Gestión Integral.</span></h2>
-        </div>
-        
+        <div class="full-width"><div class="bubble-container" style="justify-content: flex-start;"><div class="status-bubble" style="border-color: var(--cream); background: rgba(253, 250, 240, 0.15);"><span>Nuestra Propuesta</span></div></div><h2 class="display-title">Servicio de <span class="gradient-text">Gestión Integral.</span></h2></div>
         <div class="half-width">
-            <div class="kinetic-card" style="padding: 40px; text-align: left;">
-                <ul style="list-style: none; font-size: 1.1rem; line-height: 1.8;">
-                    <li style="margin-bottom:12px;"><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> Guionado y curadoría de creativos</li>
-                    <li style="margin-bottom:12px;"><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> Gestión en Meta y Google Ads</li>
-                    <li style="margin-bottom:12px;"><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> Automatizaciones de IA en CRM</li>
-                    <li style="margin-bottom:12px;"><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> 3 capacitaciones al equipo de ventas</li>
-                    <li><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> Consultas técnicas en días laborales</li>
-                </ul>
-            </div>
+            <div class="kinetic-card" style="padding: 40px; text-align: left;"><ul style="list-style: none; font-size: 1.1rem; line-height: 1.8;"><li><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> Guionado y curadoría de creativos</li><li><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> Gestión en Meta y Google Ads</li><li><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> Automatizaciones de IA en CRM</li><li><i class="fa-solid fa-check" style="color: var(--magenta); margin-right: 15px;"></i> 3 capacitaciones al equipo</li></ul></div>
         </div>
-
         <div class="half-width">
-            <div class="kinetic-card" style="padding: 50px; background: rgba(82, 65, 176, 0.1); border: 2px solid var(--violet);">
-                <span class="pre-title" style="color: var(--magenta); letter-spacing: 2px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;">Resultado Objetivo</span>
-                <h3 style="font-size: 2rem; margin: 15px 0; color: var(--gold);">Generar socios al menor costo posible.</h3>
-                <p style="color: var(--text-dim);">Somos una empresa que mira únicamente resultados reales y medibles.</p>
-            </div>
+            <div class="kinetic-card" style="padding: 50px; background: rgba(82, 65, 176, 0.1); border: 2px solid var(--violet);"><h3 style="font-size: 2rem; margin: 15px 0; color: var(--gold);">Resultado Objetivo</h3><p style="color: var(--cream);">Generar socios al menor costo posible.</p></div>
         </div>
     </section>
 
     <section class="section-wrapper" style="flex-direction: column; text-align: center; border-bottom: none; background: radial-gradient(circle at 50% 100%, rgba(82, 65, 176, 0.1) 0%, transparent 70%); padding-bottom: 120px;">
-        <div class="bubble-container">
-            <div class="status-bubble" style="border-color: var(--gold); background: rgba(223, 214, 181, 0.1);">
-                <span style="color: var(--gold);">¿POR QUÉ BI.LAB?</span>
-            </div>
-        </div>
+        <div class="bubble-container"><div class="status-bubble" style="border-color: var(--gold); background: rgba(223, 214, 181, 0.1);"><span>¿POR QUÉ BI.LAB?</span></div></div>
         <h2 class="display-title" style="margin-bottom: 50px;">Expertos en crecimiento. Ya lo logramos con <span class="gradient-text">+25 empresas en LATAM.</span></h2>
         
         <div class="kinetic-card" style="width: 100%; max-width: 850px; padding: 80px 40px; border: 2px solid var(--gold); background: rgba(22, 21, 23, 0.85); margin: 0 auto 60px;">
@@ -630,21 +419,28 @@
         <h3 class="display-title" style="font-size: 2.2rem; margin-bottom: 30px;">¿Avanzamos? Estamos listos para conseguir los leads que necesitás.</h3>
 
         <div class="hero-links" style="justify-content: center;">
-            <a href="https://bilabagency.com" target="_blank" class="hero-link-btn">
-                <i class="fa-solid fa-globe"></i> bilabagency.com
-            </a>
-            <a href="https://www.instagram.com/we.are.bilab/" target="_blank" class="hero-link-btn">
-                <i class="fa-brands fa-instagram"></i> @we.are.bilab
-            </a>
-            <a href="https://wa.me/5493424485582" target="_blank" class="hero-link-btn">
-                <i class="fa-brands fa-whatsapp"></i> Bautista Veaute (Director)
-            </a>
+            <a href="https://bilabagency.com" target="_blank" class="hero-link-btn"><i class="fa-solid fa-globe"></i> bilabagency.com</a>
+            <a href="https://www.instagram.com/we.are.bilab/" target="_blank" class="hero-link-btn"><i class="fa-brands fa-instagram"></i> @we.are.bilab</a>
+            <a href="https://wa.me/5493424485582" target="_blank" class="hero-link-btn"><i class="fa-brands fa-whatsapp"></i> Bautista Veaute (Director)</a>
         </div>
     </section>
 
-    <footer style="padding: 40px; text-align: center; opacity: 0.5; font-size: 0.8rem; border-top: 1px solid rgba(255,255,255,0.05);">
+    <footer style="padding: 40px; text-align: center; opacity: 0.5; font-size: 0.8rem;">
         &copy; 2026 bi.lab | Business Intelligence & Growth Laboratory.
     </footer>
+
+    <script>
+        function handleKey(e) { if(e.keyCode === 13) checkAccess(); }
+        function checkAccess() {
+            const pass = document.getElementById('pass-input').value;
+            if(pass === 'jerarquicos2026') {
+                document.getElementById('security-overlay').style.opacity = '0';
+                setTimeout(() => document.getElementById('security-overlay').style.display = 'none', 800);
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+    </script>
 
     <script>
         const canvas = document.getElementById('bg-canvas');
